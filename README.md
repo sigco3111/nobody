@@ -1,172 +1,195 @@
-![The same man at 8, 24, 58 and 90, side by side, looking straight at you from a dark background.](docs/ages.jpg)
+![같은 남자의 8세, 24세, 58세, 90세. 어두운 배경에서 정면을 바라본다.](docs/ages.jpg)
 
-# Nobody
+# Nobody — 존재하지 않는 남자
 
-A man who does not exist, drawn live by your graphics card. Take hold of his cheek and pull. Throw a glass of water at him, turn on the hair dryer, make it snow. Or drag one slider and watch the same face go from 8 to 90.
+**한국어판**입니다. 원작 [EddizEge/nobody](https://github.com/EddizEge/nobody)(MIT, Ediz Ege Mercan)를 포크해 UI 문구 73개를 한국어로 옮기고 `ko` 언어를 추가했습니다. 코드·구조·셰이더·수치는 원작 그대로이고, 번역과 배포만 더했습니다.
 
-There are no image files, no 3D scans, no sound files and no runtime libraries: only TypeScript, WebGPU and Web Audio, built into one HTML file. His face was measured from AI-generated portraits, and those measurements are in the code as tables of numbers. [What was measured](#what-was-measured) says what they are.
+**▶ 바로 보기: https://sigco3111.github.io/nobody/**
 
-**[Meet him](https://lab.edizegemercan.com/play/nobody/)** · **[Watch the film](https://lab.edizegemercan.com/posts/nobody/#film)**
+이미지 파일도, 3D 스캔도, 사운드 파일도, 런타임 라이브러리도 없습니다. TypeScript와 WebGPU, Web Audio만으로 만든 **단일 HTML 파일** 하나입니다. 그래픽카드가 매 프레임 이 남자를 그리고, 그의 피부색은 혈액과 멜라닌 농도에서 계산됩니다. 볼을 잡아당기고, 물을 끼얹고, 드라이어 바람을 쐬고, 눈을 내리게 하고, 슬라이더 하나로 8세부터 90세까지 늙고 젊게 만들 수 있습니다.
 
-![Five stages of the same head: a grid of points, a white surface, skin without light, skin in studio light, and the finished man with hair and wet eyes.](docs/layers.jpg)
+![같은 머리의 다섯 단계: 점의 격자, 흰 표면, 빛 없는 피부, 스튜디오 조명의 피부, 머리카락과 젖은 눈을 가진 완성된 남자.](docs/layers.jpg)
 
-## Run it
+## 실행 방법
 
-You need Node 20.19 or newer in the 20 line, or 22.12 and up (this is what Vite asks for).
+Node 20.19 이상(20 계열) 또는 22.12 이상이 필요합니다(Vite 요구 사항).
 
 ```sh
 npm ci
 npm run dev      # http://127.0.0.1:5510
-npm run build    # writes dist/index.html
+npm run build    # dist/index.html 한 파일로 출력
+npm run typecheck
+npm run count    # 코드 줄 수
 ```
 
-The build is a single HTML file of about 3.3 MB (2.5 MB gzipped). Put it on any web server that uses https, because browsers keep WebGPU closed on plain http addresses. Opening the file from your disk works too.
+빌드 결과는 **단일 HTML 파일 3.4MB**(gzip 2.5MB)입니다. https를 쓰는 아무 웹 서버에나 올리면 됩니다. 브라우저가 http 주소에서는 WebGPU를 닫아 두기 때문입니다. 파일을 내려받아 디스크에서 바로 열어도 동작합니다.
 
-`npm run typecheck` checks the types. `npm run count` counts the lines of code.
+## 조작법
 
-## Controls
-
-| Input | What it does |
+| 입력 | 하는 일 |
 |---|---|
-| Left button on his face | Take hold of it and pull, or use the tool in your hand |
-| Left button beside him | Turn around him |
-| Right or middle button | Turn around him. Close up, move over his face |
-| Wheel, or `+` `-` | Closer, further away |
-| Arrow keys | Turn around him. Close up, move over his face |
-| `Home` or `0` | Back to the first view |
-| `1` `2` `3`, or the icons on the right | Flashlight, water, hair dryer |
-| Slider on the left | How cold or hot the room is |
-| Slider at the bottom | His age |
-| `Space`, `Shift` and arrows | Use and aim the tool with the keyboard |
+| 얼굴 위에서 왼쪽 버튼 | 얼굴을 잡아당긴다. 손에 든 도구를 쓴다 |
+| 옆 허공에서 왼쪽 버튼 | 그를 중심으로 돈다 |
+| 오른쪽·가운데 버튼 | 그를 중심으로 돈다. 가까이 있으면 얼굴 위를 움직인다 |
+| 휠, 또는 `+` `-` | 가까이, 멀리 |
+| 방향키 | 그를 중심으로 돈다. 가까이 있으면 얼굴 위를 움직인다 |
+| `Home` 또는 `0` | 첫 화면으로 |
+| `1` `2` `3`, 오른쪽 아이콘 | 손전등, 물, 드라이어 |
+| 왼쪽 슬라이더 | 방의 온도 |
+| 아래 슬라이더 | 나이 |
+| `Space`, `Shift`, 방향키 | 키보드로 도구를 쓰고 조준한다 |
 
-On a touch screen one finger pulls. Two fingers that land together move the camera, and a second finger that lands later takes the other cheek.
+터치스크린에서는 손가락 하나로 잡아당깁니다. 두 손가락을 함께 대면 카메라가 움직이고, 나중에 닿은 두 번째 손가락은 반대쪽 볼을 잡습니다.
 
-## Address parameters
+## 주소 파라미터
 
-| Parameter | Effect |
+| 파라미터 | 효과 |
 |---|---|
-| `?yas=24` | Start at that age, from 8 to 90 |
-| `?lang=en`, `tr`, `es`, `zh`, `ja` | Language |
-| `?hafif=1`, `0` | Force the lighter version on or off. It uses smaller maps and has no water and no sweat |
-| `?usul=0`, `1`, `2` | How carefully the page opens: `0` at full speed, `1` as on a weak computer, `2` as after an opening that was cut short |
-| `?alet=0` | No tools, only the man |
-| `?kayit=1` | For recordings: no ring at the cursor, and `H` hides the interface |
+| `?lang=ko` | 언어. `en`, `tr`, `es`, `zh`, `ja`, `ko`. 없으면 브라우저 언어를 따르고, 한국어 브라우저는 자동으로 한국어로 열립니다 |
+| `?yas=24` | 그 나이로 시작. 8~90 |
+| `?hafif=1`, `0` | 가벼운 버전을 켜거나 끈다. 맵이 작아지고 물·땀이 빠진다 |
+| `?usul=0`, `1`, `2` | 페이지를 여는 방식. `0` 최대 속도, `1` 약한 컴퓨터처럼, `2` 중단된 적 있는 것처럼 |
+| `?alet=0` | 도구 없이 남자만 |
+| `?kayit=1` | 녹화용. 커서의 링이 사라지고 `H`로 인터페이스를 숨긴다 |
 
-![His wet face from close up, eyes closed. A film of water runs over his forehead and drops hang on his cheeks.](docs/water.jpg)
+![가까이에서 본 젖은 얼굴. 눈을 감고 있고, 이마에 물막이 흐르고 볼에 방울이 맺혀 있다.](docs/water.jpg)
 
-## How it works
+## 구현된 시스템 상세
 
-**The head.** One control mesh is subdivided three times into about 165,000 points. Age and expression only move those points, their order never changes, so everything that is attached to the skin stays attached. See [`src/kafes/kafa.ts`](src/kafes/kafa.ts).
+원작 README와 소스를 함께 읽고 정리한 내용입니다. 괄호 안은 해당 파일입니다.
 
-**Skin colour is blood and melanin.** Every spot of skin stores how much melanin, blood and oxygen it holds. A two-layer model over 31 wavelengths turns that into a colour. Light then spreads under the surface over distances from 0.12 to 4 mm, and shines red through his ears when you hold the flashlight behind them. See [`src/cizici/renk.ts`](src/cizici/renk.ts), [`src/cizici/yuzey.wgsl`](src/cizici/yuzey.wgsl) and [`src/cizici/fenerderi.wgsl`](src/cizici/fenerderi.wgsl).
+**머리.** 제어 메시 하나를 세 번 세분화해 약 165,000점을 만듭니다. 나이와 표정은 그 점들의 위치만 옮기고 순서는 절대 바뀌지 않습니다. 그래서 피부에 붙은 것들이 모두 피부에 붙은 채로 따라옵니다 (`src/kafes/kafa.ts`).
 
-**Pores and creases.** A compute shader scatters the pores once at the start and connects them with fine lines. Close up, the finest relief is a three-dimensional cell pattern cut by the surface of the skin. It is computed in real millimetres, so it does not stretch where the texture map does. See [`src/doku/uret.wgsl`](src/doku/uret.wgsl) and [`src/hucre/kubbe.wgsl`](src/hucre/kubbe.wgsl).
+**피부색은 혈액과 멜라닌.** 피부의 모든 지점이 멜라닌·혈액·산소량을 저장합니다. 31개 파장에 대한 2층 모델이 그것을 색으로 바꿉니다. 빛은 표면 아래 0.12~4mm 퍼지고, 손전등을 귀 뒤로 비추면 귀가 붉게 비칩니다 (`src/cizici/renk.ts`, `yuzey.wgsl`, `fenerderi.wgsl`).
 
-**A cheek you can pull.** Under the skin is a body of 51,855 small tetrahedra, soft for fat and stiff for cartilage. It is solved on the graphics card 480 times per second. The same tissue makes his expressions: 23 muscles, driven by action codes in the style of the Facial Action Coding System. Pressure pushes the blood out of the skin and it comes back when you let go. See [`src/fizik/coz.wgsl`](src/fizik/coz.wgsl), [`src/fizik/kas.ts`](src/fizik/kas.ts) and [`src/fizik/harita.wgsl`](src/fizik/harita.wgsl).
+**모공과 주름.** 시작할 때 컴퓨트 셰이더가 모공을 흩뿌리고 가는 선으로 잇습니다. 가까이에서 보이는 가장 미세한 요철은 피부 표면을 자른 3차원 세포 패턴이고, 실제 밀리미터 단위로 계산되어 텍스처 맵처럼 늘어나지 않습니다 (`src/doku/uret.wgsl`, `src/hucre/kubbe.wgsl`).
 
-**Hair without triangles.** 197,162 hairs grow from a seed at the start. Compute shaders draw them one by one, work out exactly how much of a pixel each hair covers, and keep the three nearest per pixel. See [`src/kil/kok.ts`](src/kil/kok.ts) and [`src/kil/kil.wgsl`](src/kil/kil.wgsl).
+**잡아당길 수 있는 볼.** 피부 아래에는 작은 사면체 51,855개로 된 몸체가 있습니다. 지방은 무르고 연골은 단단하며, 그래픽카드에서 **초당 480회** 풀립니다(고정 시간 간격 `h = 1/480`, `src/fizik/basvuru.ts`). 같은 조직이 표정도 만듭니다. 얼굴 동작 부호(FACS) 방식으로 구동되는 23개 근육입니다. 누르면 혈액이 피부 밖으로 밀려났다가 손을 떼면 돌아옵니다 (`src/fizik/coz.wgsl`, `kas.ts`, `harita.wgsl`).
 
-**Studio light.** Three rectangular lamps, seen from 32 points for their soft shadows. Light that bounces from skin to skin is ray traced in compute shaders, a little in every frame. See [`src/cizici/studyo.ts`](src/cizici/studyo.ts), [`src/cizici/ltc.ts`](src/cizici/ltc.ts) and [`src/cizici/sekme.wgsl`](src/cizici/sekme.wgsl).
+**삼각형 없는 머리카락.** 시작할 때 씨앗에서 197,162가닥이 자랍니다. 컴퓨트 셰이더가 한 가닥씩 그리고, 한 픽셀을 각 가닥이 얼마나 덮는지 정확히 계산해 픽셀마다 가장 가까운 세 가닥을 남깁니다 (`src/kil/kok.ts`, `kil.wgsl`).
 
-![One of his eyes from close up: green and brown iris, the wet edge of the lid, lashes and the creases around them.](docs/eye.jpg)
+**스튜디오 조명.** 사각 램프 세 개를 부드러운 그림자를 위해 32개 지점에서 봅니다. 피부에서 피부로 튀는 빛은 컴퓨트 셰이더에서 매 프레임 조금씩 레이트레이싱합니다 (`src/cizici/studyo.ts`, `ltc.ts`, `sekme.wgsl`).
 
-**Eyes.** The eye is a sphere joined to a cornea. Every view ray is bent by the cornea before it meets the relief of the iris, and a small table knows where the cornea focuses the light. He follows your cursor, and blinks when he should. See [`src/goz/goz.wgsl`](src/goz/goz.wgsl), [`src/goz/kostik.ts`](src/goz/kostik.ts) and [`src/goz/bakis.ts`](src/goz/bakis.ts).
+![가까이에서 본 눈 하나. 초록·갈색 홍채, 눈꺼풀의 젖은 경계, 속눈썹과 그 주름.](docs/eye.jpg)
 
-**Water.** A full glass is 34,800 particles with surface tension. What hits him becomes a thin film and single drops, and a drop only runs when it is heavy enough. See [`src/su/cozucu.wgsl`](src/su/cozucu.wgsl) and [`src/su/deri.wgsl`](src/su/deri.wgsl).
+**눈.** 안구는 각막과 이어진 구체입니다. 모든 시선이 각막에서 굴절된 뒤 홍채의 요철과 만나고, 작은 표가 각막이 빛을 모으는 위치를 알고 있습니다. 커서를 따라오고, 때가 되면 깜박입니다 (`src/goz/goz.wgsl`, `kostik.ts`, `bakis.ts`).
 
-**Wind, frost and heat.** The hair dryer fills a small field of air, and hair, shirt, water, breath and snow all read the same field. Cold brings visible breath, a red nose, shivering and snow. Heat brings sweat that starts at the pores. See [`src/alet`](src/alet).
+**물.** 가득 찬 잔은 표면장력을 가진 **34,800개 입자**입니다(`src/su/su.ts`). 맞은 물은 얇은 막과 개별 방울이 되고, 방울은 충분히 무거워야 흘러내립니다 (`src/su/cozucu.wgsl`, `deri.wgsl`).
 
-**Ages.** Four heads with their own skin, for 8, 24, 58 and 90, are blended into each other. The physics is always solved on the 58-year-old and carried over to the age you see. See [`src/yas/yas.ts`](src/yas/yas.ts).
+**바람·서리·열.** 드라이어가 작은 공기 장을 채우고, 머리카락·셔츠·물·숨·눈이 모두 같은 장을 읽습니다. 추워지면 보이는 숨, 빨개진 코, 떨림, 눈이 옵니다. 더워지면 모공에서 시작하는 땀이 납니다 (`src/alet`).
 
-**One HTML file.** Short Vite plugins pack the workers and shaders into the page. Two to six workers compute the head, the skin and the hair while a silhouette is on the screen. The results stay in your browser's own storage, so the next visit is faster. See [`vite.config.ts`](vite.config.ts), [`src/sayfa/sahne_isci.ts`](src/sayfa/sahne_isci.ts) and [`src/cizici/onbellek.ts`](src/cizici/onbellek.ts).
+**나이.** 8세·24세·58세·90세, 각자 자기 피부를 가진 네 개의 머리를 서로 블렌딩합니다. 물리는 언제나 58세에서 풀고, 그 결과를 보고 있는 나이로 옮깁니다 (`src/yas/yas.ts`).
 
-The page sends nothing anywhere. Sound is made in the browser too, and stays off until you turn it on.
+**단일 HTML 파일.** 짧은 Vite 플러그인들이 워커와 셰이더를 페이지 안으로 밀어 넣습니다. 실루엣이 화면에 있는 동안 워커 2~6개가 머리·피부·머리카락을 계산합니다. 결과는 브라우저 저장소에 남아 다음 방문이 더 빠릅니다 (`vite.config.ts`, `src/sayfa/sahne_isci.ts`, `src/cizici/onbellek.ts`).
 
-## What was measured
+페이지는 어디로도 아무것도 보내지 않습니다. 소리도 브라우저에서 합성하고, 켜기 전에는 나지 않습니다.
 
-Not everything here is a formula, and that should be clear before you read the source.
+## 기술 상세
 
-His shape, his skin and his expressions were measured from portraits that Gemini generated of one man who does not exist, at 8, 24, 58 and 90 years. The portraits are not in this repository and not in the page. The numbers read from them are, packed as text in files such as [`src/doku/ogrenci.ts`](src/doku/ogrenci.ts):
+| 항목 | 내용 |
+|---|---|
+| 언어 | TypeScript 11,825줄(278파일), WGSL 셰이더 5,644줄(112파일), CSS 210줄(4파일) |
+| 합계 | **17,679줄 / 394파일** (`npm run count`, 이 저장소에서 직접 확인) |
+| 런타임 의존성 | **없음**. devDependencies는 `typescript`와 `vite` 둘뿐 |
+| 그래픽 | WebGPU + WGSL. 셰이더 스테이지당 스토리지 버퍼 9개, `Float16Array` 필요 |
+| 사운드 | Web Audio로 실시간 합성 |
+| 빌드 | Vite 8. 출력은 `dist/index.html` 한 파일, 3.4MB(gzip 2.5MB) |
+| 배포 | `main`은 소스, `gh-pages`는 빌드 결과. GitHub Pages가 그대로 서빙 |
 
-- **Creases and spots.** 12,000 creases and 17,196 spots for the 58-year-old, between 15,000 and 22,000 of each for the other ages. Each one is a stroke with a place, a direction, a size and a strength.
-- **Grids** for colour, shine and relief. Some of them are, in effect, very small pictures: 104 × 104 cells of skin colour for the face, 48 × 36 around one eye. One of the largest is 384 × 384, for the relief of the loose skin at 90.
-- **Offsets** that move the control mesh from a plain head to his head, for each age.
-- **Movements** of the lips, lids and cheeks for his expressions.
+**빌드 파이프라인(`vite.config.ts`)의 플러그인 네 개**
 
-These tables are about a third of the source by size, but only 84 of its lines. The scripts that did the measuring are not here either, so you can build and change the page, but you cannot repeat the measurement.
+- `kopru` — 무거운 시작 계산 두 개(`dikis.ts`, `yumusat`)를 워커 쪽에서 미리 끝내 같은 결과를 넘깁니다.
+- `sade` — 셰이더 텍스트에서 주석과 들여쓰기를 걷어 약 55KB를 줄입니다. TypeScript가 텍스트를 쪼갤 때 찾는 표식은 남깁니다.
+- `kod` — `?kod`를 붙인 파일은 의존성까지 한 덩어리로 묶여 deflate 압축된 뒤 페이지에 심기고, 열 때 브라우저가 풀어 고전 워커로 엽니다.
+- `tek-dosya` — 스크립트와 스타일을 `index.html` 안으로 넣어 파일 하나로 만듭니다.
 
-Some numbers have other sources. The absorption of blood and melanin comes from published data. The size of the T-shirt comes from a published product measurement. About thirty openly licensed photographs of real people served as a yardstick, for blind tests and for overall contrast, saturation and brightness. Nothing of their faces is in here.
+**시작 절차와 성능.** 열 때가 가장 무겁습니다. 그가 나타나기 전까지 프로세서·그래픽카드·약 4GB 메모리를 씁니다. RTX 4060 Ti에서 첫 방문 약 25초, 결과를 브라우저 저장소에 남기므로 다음 방문은 더 짧습니다. 약한 컴퓨터(내장 그래픽, 8GB 이하, 4스레드, 배터리)에서는 동시에 하는 일을 줄이고 조금 더 걸립니다. 두 번 연속 중간에 멈추면 먼저 물어봅니다.
 
-## Reading the source
+**소스 폴더**
 
-We worked in Turkish, so the comments and most names are Turkish. Where a comment says *fotoğraf* (photo), *portre* or *hedef* (target), it means the generated portraits. The few places that mean a real photograph say *gerçek fotoğraf*.
-
-Start with [`src/sayfa/ana.ts`](src/sayfa/ana.ts), the page, then [`src/sayfa/sahne_isci.ts`](src/sayfa/sahne_isci.ts), the worker that runs everything, and [`src/cizici/cizici.ts`](src/cizici/cizici.ts), which draws a frame.
-
-| Folder | Word | What is in it |
+| 폴더 | 뜻 | 내용 |
 |---|---|---|
-| [`src/sayfa`](src/sayfa) | page | Start-up, workers, input, camera, interface, quality levels |
-| [`src/cizici`](src/cizici) | drawer | The renderer: lights, shadows, skin shading, anti-aliasing, lens and film look |
-| [`src/yontu`](src/yontu) | sculpture | The first head, a signed distance field shaped like clay |
-| [`src/kafes`](src/kafes) | cage | The control mesh and its subdivision |
-| [`src/doku`](src/doku) | texture | Pores, creases, spots, veins, colour and shine |
-| [`src/hucre`](src/hucre) | cell | The finest skin relief, close up |
-| [`src/fizik`](src/fizik) | physics | Soft tissue, muscles, jaw, contact, blood |
-| [`src/kil`](src/kil) | hair | Scalp, beard, brows, lashes, fuzz |
-| [`src/goz`](src/goz) | eye | Eyeballs, lids, tears, gaze |
-| [`src/agiz`](src/agiz) | mouth | Teeth, gums, tongue, lips |
-| [`src/giysi`](src/giysi) | garment | The T-shirt: pattern, cloth, knit |
-| [`src/su`](src/su) | water | The glass, the splash, drops on the skin |
-| [`src/alet`](src/alet) | tool | Flashlight, dryer, sweat, snow, breath |
-| [`src/yas`](src/yas) | age | Blending the four ages |
-| [`src/huy`](src/huy) | temper | What he does when nothing happens, and how he reacts |
-| [`src/ses`](src/ses) | sound | Sound synthesis |
-| [`src/ortak`](src/ortak), [`src/sozlesme`](src/sozlesme) | shared, contract | WebGPU plumbing, shared types |
+| `src/sayfa` | 페이지 | 시작, 워커, 입력, 카메라, 인터페이스, 품질 단계 |
+| `src/cizici` | 그리는 것 | 렌더러: 조명, 그림자, 피부 셰이딩, 안티에일리어싱, 렌즈와 필름 룩 |
+| `src/yontu` | 조각 | 첫 머리. 찰흙 같은 부호 거리장 |
+| `src/kafes` | 케이지 | 제어 메시와 세분화 |
+| `src/doku` | 텍스처 | 모공, 주름, 점, 혈관, 색, 광택 |
+| `src/hucre` | 세포 | 가장 미세한 피부 요철 |
+| `src/fizik` | 물리 | 연조직, 근육, 턱, 접촉, 혈액 |
+| `src/kil` | 머리카락 | 두피, 수염, 눈썹, 속눈썹, 솜털 |
+| `src/goz` | 눈 | 안구, 눈꺼풀, 눈물, 시선 |
+| `src/agiz` | 입 | 이, 잇몸, 혀, 입술 |
+| `src/giysi` | 옷 | 티셔츠: 패턴, 천, 편직 |
+| `src/su` | 물 | 잔, 물튀김, 피부 위의 방울 |
+| `src/alet` | 도구 | 손전등, 드라이어, 땀, 눈, 숨 |
+| `src/yas` | 나이 | 네 나이의 블렌딩 |
+| `src/huy` | 성미 | 아무 일도 없을 때 하는 짓과 반응 |
+| `src/ses` | 소리 | 사운드 합성 |
+| `src/ortak`, `src/sozlesme` | 공용, 계약 | WebGPU 배관과 공용 타입 |
 
-A few words you will meet often: `kare` frame, `ciz` draw, `kur` build, `adim` step, `isik` light, `golge` shadow, `deri` skin, `yuz` face, `kas` muscle, `kapak` eyelid, `dudak` lip, `cene` jaw, `olcu` measure, `tablo` table, `isci` worker, `usul` gently, `hafif` light (not heavy).
+## 측정된 것: 무엇이 계산이고 무엇이 측정인가
 
-## How it was made
+이 저장소에서 모든 것이 공식은 아닙니다. 소스를 읽기 전에 분명히 해 둡니다.
 
-Nobody was directed by Ediz Ege Mercan. The code was written by Claude Opus 5.6 in Claude Code, on 23 to 27 December 2026, over many rounds of looking, touching and correcting. That includes the scripts that measured the portraits and wrote the tables.
+그의 형태·피부·표정은 **Gemini가 만든, 존재하지 않는 한 남자의 초상**에서 8세·24세·58세·90세로 측정했습니다. 초상 자체는 이 저장소에도 페이지에도 없습니다. 거기서 읽어낸 수치만 `src/doku/ogrenci.ts` 같은 파일에 텍스트로 들어 있습니다.
 
-The source is 17,679 lines of code in 394 files, shaders included. Blank lines and lines that hold only a comment are not counted. `npm run count` counts them again, with [`tools/count-lines.mjs`](tools/count-lines.mjs). Many of the lines are long.
+- **주름과 점** — 58세 기준 주름 12,000개, 점 17,196개. 다른 나이는 각각 15,000~22,000개.
+- **격자** — 색·광택·요철 격자. 얼굴 피부색 104×104, 눈 주변 48×36, 90세의 늘어진 살 요철은 384×384.
+- **오프셋** — 평범한 머리에서 그의 머리로 제어 메시를 옮기는 값(나이별).
+- **동작** — 입술·눈꺼풀·볼의 표정 움직임.
 
-## Browser and hardware
+이 표들은 용량으로 소스의 3분의 1쯤이지만 줄 수로는 84줄뿐입니다. 측정에 쓴 스크립트는 여기 없으므로, 페이지를 빌드하고 고칠 수는 있어도 측정을 다시 할 수는 없습니다.
 
-You need WebGPU, with 9 storage buffers per shader stage, and `Float16Array` (Chrome 135 or newer). It was developed and tested in Chrome on Windows.
+일부 수치는 다른 출처입니다. 혈액과 멜라닌의 흡수는 공개 데이터, 티셔츠 치수는 공개된 제품 실측, 전체 대비·채도·밝기 보정에는 공개 라이선스 사진 약 30장이 기준자로 쓰였습니다. 그 얼굴은 어디에도 들어 있지 않습니다.
 
-He needs a dedicated graphics card. He runs smoothly on a desktop RTX 4060 Ti, and on an RTX 2060 and an RX 580. High-end phones get the lighter version, and run it slowly. The first visit takes about 25 seconds on the RTX 4060 Ti, because he is computed on your own machine.
+## 소스 읽기
 
-Opening the page is the heaviest part: until he appears it uses the processor, the graphics card and about 4 GB of memory. On a weaker computer (integrated graphics, 8 GB of memory or less, four threads, or running on battery) the page does fewer things at once and takes a little longer to open. If an opening is cut short, the next visit opens the same careful way, and after two in a row the page asks first. This has not been tested on a real weak computer yet, only on a fast one held back to eight threads.
+원작은 **터키어**로 작업했습니다. 주석과 대부분의 이름이 터키어입니다. 주석에 *fotoğraf*(사진), *portre*, *hedef*(목표)라고 하면 생성된 초상을 말하고, 진짜 사진을 말할 때는 *gerçek fotoğraf*라고 씁니다.
 
-If a laptop struggles, plug it in and let the browser use the fast graphics card. `?hafif=1` lightens the picture once he is there, but hardly the opening.
+`src/sayfa/ana.ts`(페이지) → `src/sayfa/sahne_isci.ts`(모든 것을 돌리는 워커) → `src/cizici/cizici.ts`(한 프레임을 그리는 곳) 순으로 읽으면 됩니다.
 
-## Credits
+자주 만나는 단어: `kare` 프레임, `ciz` 그리다, `kur` 세우다, `adim` 단계, `isik` 빛, `golge` 그림자, `deri` 피부, `yuz` 얼굴, `kas` 근육, `kapak` 눈꺼풀, `dudak` 입술, `cene` 턱, `olcu` 측정, `tablo` 표, `isci` 워커, `usul` 천천히, `hafif` 가볍게.
 
-There are no libraries in the page, but the code stands on published work.
+## 브라우저와 하드웨어
 
-Code taken from, or closely following, published code. Their notices are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md):
+WebGPU가 필요합니다. 셰이더 스테이지당 스토리지 버퍼 9개와 `Float16Array`(Chrome 135 이상)를 씁니다. 개발과 테스트는 Windows의 Chrome에서 했습니다.
 
-- **Eric Heitz, Jonathan Dupuy, Stephen Hill and David Neubelt**, *Real-Time Polygonal-Light Shading with Linearly Transformed Cosines* (SIGGRAPH 2016): the highlights of the studio lamps.
-- **Mark Jarzynski and Marc Olano**, `pcg3d`, from *Hash Functions for GPU Rendering* (JCGT 2020).
-- **Inigo Quilez**, noise with analytic derivatives and smooth minimum.
+**전용 그래픽카드가 필요합니다.** 데스크톱 RTX 4060 Ti, RTX 2060, RX 580에서 부드럽게 돌아갑니다. 고급형 휴대폰은 가벼운 버전으로 느리게 돕니다. 첫 방문은 RTX 4060 Ti에서 약 25초 걸립니다. 그를 당신의 컴퓨터가 직접 계산하기 때문입니다.
 
-Small published functions and data:
+노트북이 힘들어하면 전원을 꽂고 브라우저가 빠른 그래픽카드를 쓰게 하세요. `?hafif=1`은 그가 나타난 뒤의 화면을 가볍게 할 뿐, 여는 시간은 거의 줄지 않습니다.
 
-- **Scott Prahl and Steven Jacques** (OMLC), the absorption of blood and melanin, from data by **W. B. Gratzer** and **N. Kollias**. **CIE**, the standard observer and daylight.
-- **Tommy Ettinger**, `mulberry32` random numbers. **Melissa O'Neill**, the PCG hash. **Chris Wellons**, integer hashes.
-- **Tom Duff and others**, *Building an Orthonormal Basis, Revisited* (JCGT 2017). **Christer Ericson**, the closest point on a triangle.
-- **Paul Kellet**, the pink noise filter. **Andrew Simper**, the state variable filter.
+## 한국어판에서 한 일
 
-Techniques:
+- `src/sayfa/dil.ts`에 `ko`를 추가하고 UI 문구 **41개**를 번역했습니다(화면 낭독기 문구, 로딩 문구, 오류 안내 포함).
+- `src/alet/soz.ts`에 도구·온도 관련 문구 **32개**를 번역했습니다(도구 이름, 사용법, 온도 감각, 눈금 읽기).
+- `src/alet/tur.ts`의 언어 유니온에 `ko`를 더했습니다.
+- `index.html`의 자바스크립트 차단/구버전 브라우저용 정적 안내 두 줄도 한국어로 바꿨습니다.
+- 원작 README는 [`README.en.md`](README.en.md)로 그대로 남겼습니다. `LICENSE`(MIT, Copyright (c) 2026 Ediz Ege Mercan)와 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)는 손대지 않았습니다.
+- 그 외 코드, 셰이더, 수치, 구조, 기본 동작은 원작과 같습니다.
 
-- **Anka He Chen and others**, vertex block descent. **Huamin Wang**, Chebyshev acceleration. **Breannan Smith and others**, stable neo-Hookean flesh. **Paul Ekman and Wallace Friesen**, the Facial Action Coding System.
-- **Paul Kubelka and Franz Munk**, the colour of layered materials. **Matt Jen-Yuan Chiang and others**, and **Eugene d'Eon and others**, light in hair, with a look at `pbrt`. **Alejandro Conty Estevez and Christopher Kulla**, the sheen of cloth.
-- **Miles Macklin and Matthias Müller**, position based fluids. **Nadir Akinci and others**, surface tension. **Jihun Yu and Greg Turk**, stretched particles. **Nghia Truong and Cem Yuksel**, the narrow-range filter. **Morgan McGuire and others**, motion blur.
-- **Edwin Catmull and Jim Clark**, subdivision surfaces. **Alex Vlachos and others**, curved triangles. **Thibault Tricard and others**, phasor noise. **G. A. V. Leaf and A. Glaskin**, the shape of a knitted loop.
-- **Christian Sigg and Markus Hadwiger**, fast cubic filtering. **Jorge Jimenez**, the bloom and the sharp history filter. **Marco Salvi** and **Brian Karis**, temporal anti-aliasing. **Tomas Möller and Ben Trumbore**, rays against triangles.
-- **Andrew Watson and John Yellott**, the size of the pupil. **Marcel Minnaert** and **Kees van den Doel**, the sound of bubbles.
+**확인한 것과 확인하지 못한 것**
 
-## License
+- 확인: `npx tsc --noEmit` 통과, `npm run build` 성공(단일 파일 3.4MB), 배포된 페이지에서 한국어 문구가 실제로 그려지는 것(로딩 화면, 그래픽카드 정지 안내, 다시 시작 버튼), `?lang=ko`와 브라우저 언어 자동 선택 경로.
+- 확인하지 못함: **3D 장면 자체의 렌더링**. 검증에 쓴 원격 브라우저에는 전용 GPU가 없어(소프트웨어 WebGPU) 로딩 도중 "그래픽카드가 멈췄습니다"로 끝났습니다. 원작도 같은 조건에서 같은 화면이 나옵니다. 전용 그래픽카드가 있는 PC에서 직접 확인해 주세요.
+- 아래 화면 중 `docs/ko-loading.png`만 이 저장소의 실제 배포 화면이고, 나머지 세 장은 원작 README의 이미지(**원작 자료**)입니다.
 
-[MIT](LICENSE)
+## 화면
+
+한국어판 배포 화면(로딩 중, 실제 캡처):
+
+![한국어판 로딩 화면. 어두운 배경에 머리 실루엣, 아래에 "이미지 파일은 없습니다. 지금 그래픽카드가 코드로 그를 만들고 있습니다."와 진행률.](docs/ko-loading.png)
+
+원작 자료:
+
+| | |
+|---|---|
+| ![8세, 24세, 58세, 90세](docs/ages.jpg) | ![머리의 다섯 단계](docs/layers.jpg) |
+| ![젖은 얼굴 클로즈업](docs/water.jpg) | ![눈 클로즈업](docs/eye.jpg) |
+
+## 크레딧과 라이선스
+
+- 원작: **Ediz Ege Mercan** — [EddizEge/nobody](https://github.com/EddizEge/nobody), [lab.edizegemercan.com/play/nobody](https://lab.edizegemercan.com/play/nobody/)
+- 코드는 Claude Opus 5.6이 Claude Code에서 2026년 12월 23~27일에 작성했습니다(원작 기준).
+- 페이지에 라이브러리는 없지만, 코드는 공개된 연구와 코드 위에 서 있습니다. 인용과 라이선스 고지는 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)에 그대로 있습니다.
+- 라이선스: [MIT](LICENSE) — Copyright (c) 2026 Ediz Ege Mercan
+- 이 저장소는 원작의 **비공식 한국어판**입니다. 문제가 있으면 원작 저장소가 아니라 이 포크로 알려 주세요.
