@@ -49,4 +49,4 @@ export type AletGelen = { t: 'aletVar'; ad: AletAd[]; bekler?: AletAd[]; /** aç
 export interface AletSes { t: 'aletSes'; ad: 'fon' | 'su' | 'savur' | 'damla' | 'tik' | 'isi' | 'dis'; guc: number; uzak?: number; yer?: 'bos' | 'deri' | 'sac' | 'kumas'; yan?: number; sn?: number; adet?: number; C?: number; titre?: number; soluk?: number }
 /** arayuz.ts: aletArayuzu(o: ArayuzOrtam): AletArayuzu */
 export interface AletArayuzu { gelen(m: AletGelen): void; yas(y: number): void; kaldir(): void }
-export interface ArayuzOrtam { ana: HTMLElement; tuval: HTMLElement; dil: 'tr' | 'en' | 'es' | 'zh' | 'ja'; yolla(m: AletGiden): void; /** Aletin sözü altta açılıyor / kapandı: sayfa kendi sözünü çeker. Dönen: eskisi silinene dek beklenecek süre, ms. */ soz?(acik: boolean): number }
+export interface ArayuzOrtam { ana: HTMLElement; tuval: HTMLElement; dil: 'tr' | 'en' | 'es' | 'zh' | 'ja' | 'ko'; yolla(m: AletGiden): void; /** Aletin sözü altta açılıyor / kapandı: sayfa kendi sözünü çeker. Dönen: eskisi silinene dek beklenecek süre, ms. */ soz?(acik: boolean): number }
